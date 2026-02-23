@@ -1,0 +1,76 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "freecad": {
+      "command": [
+        "uvx",
+        "freecad-mcp"
+      ],
+      "enabled": true,
+      "type": "local"
+    },
+    "playwright": {
+      "command": [
+        "npx",
+        "@playwright/mcp@latest"
+      ],
+      "enabled": true,
+      "type": "local"
+    },
+    "sqlite": {
+      "command": [
+        "uvx",
+        "mcp-server-sqlite",
+        "--db-path",
+        "C:/data/stocks.db"
+      ],
+      "enabled": true,
+      "type": "local"
+    },
+    "pencil": {
+      "command": [
+        "c:\\Users\\lbranch\\.vscode\\extensions\\highagency.pencildev-0.6.25\\out\\mcp-server-windows-x64.exe",
+        "--app",
+        "visual_studio_code"
+      ],
+      "enabled": true,
+      "type": "local"
+    },
+    "dice": {
+      "type": "remote",
+      "url": "https://mcp.dice.com/mcp",
+      "enabled": true
+    }
+  },
+  "permission": {
+    "external_directory": {
+      "~/.config/opencode/get-shit-done/*": "allow"
+    },
+    "read": {
+      "~/.config/opencode/get-shit-done/*": "allow"
+    }
+  },
+  "provider": {
+    "ollama": {
+      "models": {
+        "gpt-oss:20b": {
+          "_launch": true,
+          "name": "gpt-oss:20b"
+        },
+        "phi4-mini": {
+          "_launch": true,
+          "name": "phi4-mini"
+        },
+        "qwen3": {
+          "_launch": true,
+          "name": "qwen3"
+        }
+      },
+      "name": "Ollama (local)",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://localhost:11434/v1"
+      }
+    }
+  }
+}
